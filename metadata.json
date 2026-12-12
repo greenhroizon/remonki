@@ -1,0 +1,6 @@
+{
+  "name": "ImpactForest",
+  "description": "Track your digital forest, sponsor native saplings, manage tree maintenance groups, earn Forest Points, and climb the eco-leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

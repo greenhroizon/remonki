@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenForest Card — ImpactForest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0cb5aa846baa490===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#123D2B',
+        'emerald': '#198754',
+        'lime-green': '#B7E36A',
+        'warm-off-white': '#F7F9F5',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#17251E',
+        'primary': '#123D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BFEDD3',
+        'on-primary-container': '#002114',
+        'secondary': '#198754',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#93F7BA',
+        'on-secondary-container': '#002110',
+        'accent': '#B7E36A',
+        'on-accent': '#123D2B',
+        'accent-container': '#D5FF8C',
+        'on-accent-container': '#131F00',
+        'background': '#F7F9F5',
+        'on-background': '#17251E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251E',
+        'surface-container-low': '#EFF1ED',
+        'surface-container': '#E1E3DF',
+        'surface-container-high': '#DDE4DD',
+        'on-surface-variant': '#414943',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline-variant/70 shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">GreenForest Card</h1>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary bg-primary-container px-gutter-sm py-gutter-2xs rounded-full">Digital Member</span>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+      <!-- Premium Digital Membership Card -->
+      <section aria-label="GreenForest digital membership card" class="relative rounded-xl overflow-hidden bg-gradient-to-br from-primary via-deep-forest-green to-secondary text-on-primary p-gutter-lg shadow-lg min-h-[212px] flex flex-col justify-between">
+        <!-- Subtle Decorative Canopy Arc -->
+        <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-accent/15 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -left-8 -bottom-12 w-36 h-36 rounded-full bg-secondary/30 pointer-events-none" aria-hidden="true"></div>
+
+        <!-- Card Top Row -->
+        <div class="relative z-10 flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-accent text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forest</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">ImpactForest</span>
+          </div>
+          <span id="card-tier-badge" class="rounded-full bg-accent text-on-accent px-gutter-sm py-gutter-2xs font-label text-label-md">Green Guardian</span>
+        </div>
+
+        <!-- Card Middle: Member ID & Points -->
+        <div class="relative z-10 flex items-end justify-between my-gutter-sm">
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container block">Member ID</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-primary tracking-wider tabular-nums">IF-GF-8492-2026</span>
+          </div>
+          <div class="text-right">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container block">Reward Points</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-accent tabular-nums">2,480 pts</span>
+          </div>
+        </div>
+
+        <!-- Card Bottom: Cardholder -->
+        <div class="relative z-10 pt-gutter-sm border-t border-on-primary/15 flex items-center justify-between">
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container block">Cardholder</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Alex Verma</span>
+          </div>
+          <span class="material-symbols-outlined text-primary-container text-headline-md" aria-hidden="true">qr_code_2</span>
+        </div>
+      </section>
+
+      <!-- Three Membership Levels Selector -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Membership Levels</h2>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-tier="Green Starter" data-desc="5% partner cashback · 25+ trees" class="tier-pill rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm text-left shadow-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Green Starter</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">25+ Trees</span>
+          </button>
+          <button type="button" data-tier="Green Guardian" data-desc="10% partner cashback · 100+ trees · Priority care" class="tier-pill rounded-lg bg-surface border-2 border-primary p-gutter-sm text-left shadow-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary block">Green Guardian</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary">Active</span>
+          </button>
+          <button type="button" data-tier="Forest Elite" data-desc="15% partner cashback · 250+ trees · VIP summits" class="tier-pill rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm text-left shadow-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Forest Elite</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">250+ Trees</span>
+          </button>
+        </div>
+        <p id="tier-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">10% partner cashback · 100+ trees · Priority care</p>
+      </section>
+
+      <!-- Cashback & Partner Benefits -->
+      <section class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cardholder Benefits</h2>
+          <a href="../rewards-marketplace/RewardsMarketplace.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary">View All</a>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant/40">
+          <div class="py-gutter-xs flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">savings</span>
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">10% Eco-Partner Cashback</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Credited as Forest Points · Demo</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Active</span>
+          </div>
+
+          <div class="py-gutter-xs flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">local_mall</span>
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Sustainable Brand Discounts</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Up to 20% off curated gear</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Unlocked</span>
+          </div>
+
+          <div class="py-gutter-xs flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">park</span>
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Bonus Tree Credit</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1 free sapling every 500 pts</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Active</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant/60 px-gutter-xs py-gutter-xs shadow-lg">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="../my-forest/MyForest.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">park</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Forest</span>
+        </a>
+        <a href="../add-trees/AddTrees.html" class="flex flex-col items-center gap-gutter-2xs -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md ring-4 ring-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Add Trees</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaders</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const badge = document.getElementById('card-tier-badge');
+      const desc = document.getElementById('tier-desc');
+      document.querySelectorAll('.tier-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          badge.textContent = pill.dataset.tier;
+          desc.textContent = pill.dataset.desc;
+          document.querySelectorAll('.tier-pill').forEach(p => {
+            p.className = 'tier-pill rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm text-left shadow-sm';
+          });
+          pill.className = 'tier-pill rounded-lg bg-surface border-2 border-primary p-gutter-sm text-left shadow-sm';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

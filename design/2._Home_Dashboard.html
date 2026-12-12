@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Dashboard — ImpactForest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0cb5aa846baa490===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#123D2B',
+        'emerald': '#198754',
+        'lime-green': '#B7E36A',
+        'warm-off-white': '#F7F9F5',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#17251E',
+        'primary': '#123D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BFEDD3',
+        'on-primary-container': '#002114',
+        'secondary': '#198754',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#93F7BA',
+        'on-secondary-container': '#002110',
+        'accent': '#B7E36A',
+        'on-accent': '#123D2B',
+        'accent-container': '#D5FF8C',
+        'on-accent-container': '#131F00',
+        'background': '#F7F9F5',
+        'on-background': '#17251E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251E',
+        'surface-container-low': '#EFF1ED',
+        'surface-container': '#E1E3DF',
+        'surface-container-high': '#DDE4DD',
+        'on-surface-variant': '#414943',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../user-profile/UserProfile.html" class="block shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIFwIWI2fXYtW1N3x66FnbyHwtvaTlF-XZFKdgNuizxsfsTV90mkXrRpbtUDX6Uu3zlrlTl3y3b26ysTFjmczUNODC9qIDVWid0ePVSnEXouHOXfwXnM5pBTCcFf_kJVFYWbcBP7p7FamJuKYTDEE_81cXOlPWZ44d5cpjNiDlaOjfd3IJhrWUObaoIa9e2ljK7a6FYVqypaOowor5BHMfQ8MydXPE55E2MqSVvyzVhYo67IM" alt="Alex Verma profile avatar" class="w-11 h-11 rounded-full object-cover border-2 border-surface shadow-sm" data-stitch-original-src="d1749badc82fbb78===../../images/avatar_alex.jpg">
+        </a>
+        <div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">ImpactForest · Green Guardian</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Good morning, Alex</h1>
+        </div>
+      </div>
+      <div class="relative">
+        <!-- COMPONENT: button-icon -->
+        <a href="../maintenance-plans/MaintenancePlans.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline-variant/70 shadow-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </a>
+        <!-- COMPONENT: badge-dot -->
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="New activity" class="absolute top-0.5 right-0.5 inline-block w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span>
+      </div>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+      <!-- Hero Digital Forest Card -->
+      <section class="relative rounded-xl overflow-hidden shadow-md bg-primary min-h-[208px] flex flex-col justify-between p-gutter-lg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIgwyGXT89FqLatAdR1BPNIkCHFLxFrAK4675vX23LGGC05XtAZEPc30lhrctOdZB949C9fV3oVcDDjoC-hDQHVdQjcHPJnw98lFTzu2omXIs4odhuI2MDJxGLkUyYb0pfoR8ujSzXiwf1pbCVDSEOjAjhFiT00CXCWdQWlu-MUI5tpdIWMxI9GiueMJZkssCk0db8jgN8Wyhtd4nKPQYK2uOC2TbXuX0gRz1NUAyTOfihLIgb1MYUqQFI5EksvQ" alt="Sunlit green forest canopy" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="77b1a22b8403fde7===../../images/dashboard_forest_card.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/75 to-primary/50" aria-hidden="true"></div>
+
+        <div class="relative z-10 flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-accent uppercase tracking-wide">Your Digital Forest</span>
+          <span class="inline-flex items-center gap-gutter-2xs rounded-full bg-primary/80 border border-on-primary/20 px-gutter-sm py-gutter-2xs">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary tabular-nums">98.4% Alive</span>
+          </span>
+        </div>
+
+        <div class="relative z-10 flex flex-col gap-gutter-2xs my-gutter-sm">
+          <div data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-primary tabular-nums">120 Trees</div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container">Your contribution is growing</p>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between gap-gutter-sm">
+          <a href="../my-forest/MyForest.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface text-primary px-gutter-md py-gutter-xs font-label shadow-sm transition-colors duration-state-change hover:bg-primary-container">
+            <span data-design-text-token="label-md" class="text-label-md">View My Forest</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container tabular-nums">~2.4t CO₂/yr</span>
+        </div>
+      </section>
+
+      <!-- 4 Key Statistics Grid -->
+      <section aria-label="Forest statistics" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <!-- Stat 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Total Trees</span>
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">park</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">120</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">+20 mo</span>
+          </div>
+        </article>
+
+        <!-- Stat 2 -->
+        <a href="../maintenance-plans/MaintenancePlans.html" class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Maintenance Groups</span>
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">spa</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Active</span>
+          </div>
+        </a>
+
+        <!-- Stat 3 -->
+        <a href="../rewards-marketplace/RewardsMarketplace.html" class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Forest Points</span>
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">stars</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">2,480</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Redeem</span>
+          </div>
+        </a>
+
+        <!-- Stat 4 -->
+        <a href="../leaderboard/Leaderboard.html" class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs h-full hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Leaderboard Rank</span>
+            <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">leaderboard</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">#14</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">Top 3%</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Primary Add More Trees CTA -->
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../add-trees/AddTrees.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-secondary text-on-secondary px-gutter-lg py-gutter-md font-label shadow-md transition-colors duration-state-change ease-state-change hover:bg-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Add More Trees</span>
+      </a>
+
+      <!-- Your Impact This Month + Chart -->
+      <section class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Your Impact This Month</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">20 of 25 tree monthly goal reached</p>
+          </div>
+          <span class="rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-2xs font-label text-label-md tabular-nums">80%</span>
+        </div>
+
+        <!-- Clean 6-Month Bar Chart -->
+        <div class="flex items-end justify-between gap-gutter-xs h-24 pt-gutter-xs px-gutter-xs bg-surface-container-low rounded-md p-gutter-sm" aria-label="Monthly tree sponsorship chart">
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-primary-container rounded-sm h-7"></div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Jul</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-primary-container rounded-sm h-10"></div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Aug</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-primary-container rounded-sm h-8"></div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Sep</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-primary-container rounded-sm h-12"></div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Oct</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-primary-container rounded-sm h-11"></div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Nov</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center gap-gutter-2xs">
+            <div class="w-full bg-secondary rounded-sm h-14"></div>
+            <span data-design-text-token="label-md" class="text-label-md text-primary">Dec</span>
+          </div>
+        </div>
+
+        <!-- Tree Sponsorship History -->
+        <div class="flex flex-col divide-y divide-outline-variant/40">
+          <div class="py-gutter-xs flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">forest</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">20 Native Saplings</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">04 Dec 2026 · Western Ghats</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">₹500</span>
+          </div>
+
+          <div class="py-gutter-xs flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">6 Groups Maintenance</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">01 Dec 2026 · Monthly Care</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹594</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Access Ecosystem Cards (GreenForest Card & Rewards) -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../greenforest-card/GreenForestCard.html" class="rounded-lg bg-primary text-on-primary p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">credit_card</span>
+            <span class="material-symbols-outlined text-primary-container text-title-md" aria-hidden="true">chevron_right</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary block">GreenForest Card</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">Green Guardian</span>
+          </div>
+        </a>
+
+        <a href="../rewards-marketplace/RewardsMarketplace.html" class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">redeem</span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">chevron_right</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface block">Rewards</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12 demo offers</span>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Consistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant/60 px-gutter-xs py-gutter-xs shadow-lg">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="../my-forest/MyForest.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">park</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Forest</span>
+        </a>
+        <a href="../add-trees/AddTrees.html" class="flex flex-col items-center gap-gutter-2xs -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md ring-4 ring-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Add Trees</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaders</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

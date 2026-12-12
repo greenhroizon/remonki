@@ -1,0 +1,249 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile — ImpactForest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0cb5aa846baa490===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#123D2B',
+        'emerald': '#198754',
+        'lime-green': '#B7E36A',
+        'warm-off-white': '#F7F9F5',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#17251E',
+        'primary': '#123D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BFEDD3',
+        'on-primary-container': '#002114',
+        'secondary': '#198754',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#93F7BA',
+        'on-secondary-container': '#002110',
+        'accent': '#B7E36A',
+        'on-accent': '#123D2B',
+        'accent-container': '#D5FF8C',
+        'on-accent-container': '#131F00',
+        'background': '#F7F9F5',
+        'on-background': '#17251E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251E',
+        'surface-container-low': '#EFF1ED',
+        'surface-container': '#E1E3DF',
+        'surface-container-high': '#DDE4DD',
+        'on-surface-variant': '#414943',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Profile</h1>
+      <a href="../welcome/WelcomeOnboarding.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant hover:text-primary">Welcome View</a>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+      <!-- Identity Card -->
+      <section class="rounded-xl bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIFwIWI2fXYtW1N3x66FnbyHwtvaTlF-XZFKdgNuizxsfsTV90mkXrRpbtUDX6Uu3zlrlTl3y3b26ysTFjmczUNODC9qIDVWid0ePVSnEXouHOXfwXnM5pBTCcFf_kJVFYWbcBP7p7FamJuKYTDEE_81cXOlPWZ44d5cpjNiDlaOjfd3IJhrWUObaoIa9e2ljK7a6FYVqypaOowor5BHMfQ8MydXPE55E2MqSVvyzVhYo67IM" alt="Alex Verma" class="w-16 h-16 rounded-full object-cover border-2 border-primary" data-stitch-original-src="d1749badc82fbb78===../../images/avatar_alex.jpg">
+        <div class="flex flex-col gap-gutter-2xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Alex Verma</h2>
+          <span class="inline-flex items-center gap-gutter-2xs self-start rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-2xs font-label text-label-md">
+            <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+            <span>Green Guardian</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Totals Summary -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <div class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Total Trees</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">120</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Forest Points</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">2,480</span>
+        </div>
+      </section>
+
+      <!-- Achievements Row -->
+      <section class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Achievements</h3>
+        <div class="grid grid-cols-3 gap-gutter-xs text-center">
+          <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-gutter-2xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">100+ Club</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-gutter-2xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">6-Mo Care</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low p-gutter-sm flex flex-col items-center gap-gutter-2xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">98% Alive</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ecosystem Navigation List (Card, Maintenance, Rewards, History, Settings, Help) -->
+      <section class="rounded-lg bg-surface border border-outline-variant/60 divide-y divide-outline-variant/40 shadow-sm">
+        <a href="../greenforest-card/GreenForestCard.html" class="p-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">GreenForest Card</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../maintenance-plans/MaintenancePlans.html" class="p-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Maintenance Plans (6 Groups)</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <a href="../rewards-marketplace/RewardsMarketplace.html" class="p-gutter-md flex items-center justify-between hover:bg-surface-container-low">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">redeem</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Rewards Marketplace</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <div class="p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Contribution History</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">₹3,594 total</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Account Settings</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+
+        <div class="p-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Help &amp; Support</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant/60 px-gutter-xs py-gutter-xs shadow-lg">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="../my-forest/MyForest.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">park</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Forest</span>
+        </a>
+        <a href="../add-trees/AddTrees.html" class="flex flex-col items-center gap-gutter-2xs -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md ring-4 ring-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Add Trees</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaders</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" aria-current="page" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Forest — ImpactForest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0cb5aa846baa490===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#123D2B',
+        'emerald': '#198754',
+        'lime-green': '#B7E36A',
+        'warm-off-white': '#F7F9F5',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#17251E',
+        'primary': '#123D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BFEDD3',
+        'on-primary-container': '#002114',
+        'secondary': '#198754',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#93F7BA',
+        'on-secondary-container': '#002110',
+        'accent': '#B7E36A',
+        'on-accent': '#123D2B',
+        'accent-container': '#D5FF8C',
+        'on-accent-container': '#131F00',
+        'background': '#F7F9F5',
+        'on-background': '#17251E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251E',
+        'surface-container-low': '#EFF1ED',
+        'surface-container': '#E1E3DF',
+        'surface-container-high': '#DDE4DD',
+        'on-surface-variant': '#414943',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wide">Digital Forest</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Alex&#39;s Green Paradise</h1>
+      </div>
+      <span class="rounded-full bg-surface border border-outline-variant px-gutter-sm py-gutter-2xs font-label text-label-md text-on-surface-variant">Sample Demo</span>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+      <!-- Forest Growth Stats Row -->
+      <section class="grid grid-cols-3 gap-gutter-xs">
+        <div class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm shadow-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Sponsored</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary tabular-nums">120</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm shadow-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Survival</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-secondary tabular-nums">98.4%</span>
+        </div>
+        <div class="rounded-lg bg-surface border border-outline-variant/60 p-gutter-sm shadow-sm">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">CO₂ / yr</span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">2.4t</span>
+        </div>
+      </section>
+
+      <!-- Forest Map Visualisation -->
+      <section class="relative rounded-xl overflow-hidden border border-outline-variant/60 shadow-sm h-52 bg-primary">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAO-caLALMDTCb9xCnMutrbAKCVKXi_j7wTRMoODqiLXPFc6dMI2THx6rTesI5A6dl1E2i7Xa03vHiYId5tA1xN5DUARyt5Uapk_nFB1aOo5pIqUW_Js7sfyHz171T39XwDTjoCpKMdoaUEC29nVn6oDWIoSfRe_dlIkhMZhJVj8lXdi7asEMEhtnnOXgtc1vAIiYpPVbXdByFJqNYvsyZeoF0BfIE0HJlT8rAFuTdethHlSkCUMPVH1E" alt="Aerial canopy map of sample planting zones" class="w-full h-full object-cover" data-stitch-original-src="cd008ef84bbc35c5===../../images/forest_map_canopy.jpg">
+        <div class="absolute inset-0 bg-primary/25" aria-hidden="true"></div>
+
+        <!-- Map Overlay Label -->
+        <div class="absolute top-gutter-sm left-gutter-sm rounded-full bg-surface/95 px-gutter-sm py-gutter-2xs shadow-sm flex items-center gap-gutter-2xs">
+          <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">satellite_alt</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">3 Planting Zones · Demo Map</span>
+        </div>
+
+        <!-- Interactive Map Pins -->
+        <button type="button" data-tree-idx="0" class="tree-pin absolute top-14 left-12 rounded-full bg-accent text-on-accent px-gutter-xs py-gutter-2xs shadow-md font-label text-label-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+          <span>WG-1042</span>
+        </button>
+        <button type="button" data-tree-idx="1" class="tree-pin absolute top-24 right-10 rounded-full bg-surface text-primary px-gutter-xs py-gutter-2xs shadow-md font-label text-label-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-secondary text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+          <span>AR-2014</span>
+        </button>
+        <button type="button" data-tree-idx="2" class="tree-pin absolute bottom-4 left-24 rounded-full bg-surface text-primary px-gutter-xs py-gutter-2xs shadow-md font-label text-label-md flex items-center gap-1">
+          <span class="material-symbols-outlined text-secondary text-body-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+          <span>SB-3051</span>
+        </button>
+      </section>
+
+      <!-- Tree Collection Header -->
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Tree Collection</h2>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tap a tree for details</span>
+      </div>
+
+      <!-- Tree Collection Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- Tree 1 -->
+        <button type="button" data-tree-idx="0" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="tree-card text-left w-full rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">ID: IF-WG-1042</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Neem (Azadirachta indica)</h3>
+            </div>
+            <span class="rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-2xs font-label text-label-md">Planted</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-gutter-2xs border-t border-outline-variant/40">
+            <span data-design-text-token="body-sm">Maintenance: Active (Group 1)</span>
+            <span data-design-text-token="body-sm" class="tabular-nums">12 Aug 2026</span>
+          </div>
+        </button>
+
+        <!-- Tree 2 -->
+        <button type="button" data-tree-idx="1" class="tree-card text-left w-full rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">ID: IF-AR-2014</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Banyan (Ficus benghalensis)</h3>
+            </div>
+            <span class="rounded-full bg-primary-container text-on-primary-container px-gutter-sm py-gutter-2xs font-label text-label-md">Thriving</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-gutter-2xs border-t border-outline-variant/40">
+            <span data-design-text-token="body-sm">Maintenance: Active (Group 3)</span>
+            <span data-design-text-token="body-sm" class="tabular-nums">04 Oct 2026</span>
+          </div>
+        </button>
+
+        <!-- Tree 3 -->
+        <button type="button" data-tree-idx="2" class="tree-card text-left w-full rounded-lg bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-xs hover:border-secondary transition-colors duration-state-change">
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">ID: IF-SB-3051</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sundari Mangrove</h3>
+            </div>
+            <span class="rounded-full bg-accent-container text-on-accent-container px-gutter-sm py-gutter-2xs font-label text-label-md">Verified</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-on-surface-variant pt-gutter-2xs border-t border-outline-variant/40">
+            <span data-design-text-token="body-sm">Maintenance: Active (Group 6)</span>
+            <span data-design-text-token="body-sm" class="tabular-nums">04 Dec 2026</span>
+          </div>
+        </button>
+      </section>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">Tree records and planting locations shown are sample/demo information.</p>
+    </main>
+
+    <!-- Tree Detail Bottom Sheet Modal -->
+    <div id="tree-detail-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-surface rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+        <div class="flex items-start justify-between">
+          <div>
+            <span id="detail-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary">ID: IF-WG-1042</span>
+            <h2 id="detail-species" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Neem (Azadirachta indica)</h2>
+          </div>
+          <button id="close-detail" type="button" aria-label="Close tree details" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm bg-surface-container-low rounded-lg p-gutter-md">
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Planting Status</span>
+            <span id="detail-status" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Planted &amp; Verified</span>
+          </div>
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Maintenance</span>
+            <span id="detail-maint" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Active · Group 1</span>
+          </div>
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Planting Date</span>
+            <span id="detail-date" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">12 Aug 2026</span>
+          </div>
+          <div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Sample Location</span>
+            <span id="detail-loc" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Western Ghats, KA</span>
+          </div>
+        </div>
+
+        <a href="../maintenance-plans/MaintenancePlans.html" class="w-full rounded-full bg-primary text-on-primary py-gutter-sm text-center font-label text-label-lg">Manage Maintenance Plan</a>
+      </div>
+    </div>
+
+    <!-- Consistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant/60 px-gutter-xs py-gutter-xs shadow-lg">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="../my-forest/MyForest.html" aria-current="page" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Forest</span>
+        </a>
+        <a href="../add-trees/AddTrees.html" class="flex flex-col items-center gap-gutter-2xs -mt-4">
+          <span class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md ring-4 ring-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Add Trees</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaders</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const trees = [
+        { id: 'ID: IF-WG-1042', species: 'Neem (Azadirachta indica)', status: 'Planted & Verified', maint: 'Active · Group 1', date: '12 Aug 2026', loc: 'Western Ghats (Demo)' },
+        { id: 'ID: IF-AR-2014', species: 'Banyan (Ficus benghalensis)', status: 'Thriving · +1.2m', maint: 'Active · Group 3', date: '04 Oct 2026', loc: 'Aravalli Ridge (Demo)' },
+        { id: 'ID: IF-SB-3051', species: 'Sundari Mangrove', status: 'Verified Sapling', maint: 'Active · Group 6', date: '04 Dec 2026', loc: 'Sundarbans Belt (Demo)' }
+      ];
+      const modal = document.getElementById('tree-detail-modal');
+      function openTree(idx) {
+        const t = trees[idx] || trees[0];
+        document.getElementById('detail-id').textContent = t.id;
+        document.getElementById('detail-species').textContent = t.species;
+        document.getElementById('detail-status').textContent = t.status;
+        document.getElementById('detail-maint').textContent = t.maint;
+        document.getElementById('detail-date').textContent = t.date;
+        document.getElementById('detail-loc').textContent = t.loc;
+        modal.classList.remove('hidden');
+      }
+      document.querySelectorAll('.tree-card, .tree-pin').forEach(el => {
+        el.addEventListener('click', () => openTree(parseInt(el.dataset.treeIdx, 10)));
+      });
+      document.getElementById('close-detail').addEventListener('click', () => modal.classList.add('hidden'));
+    })();
+  </script>
+
+
+</body></html>

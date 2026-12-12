@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Trees — ImpactForest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d0cb5aa846baa490===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#123D2B',
+        'emerald': '#198754',
+        'lime-green': '#B7E36A',
+        'warm-off-white': '#F7F9F5',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#17251E',
+        'primary': '#123D2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BFEDD3',
+        'on-primary-container': '#002114',
+        'secondary': '#198754',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#93F7BA',
+        'on-secondary-container': '#002110',
+        'accent': '#B7E36A',
+        'on-accent': '#123D2B',
+        'accent-container': '#D5FF8C',
+        'on-accent-container': '#131F00',
+        'background': '#F7F9F5',
+        'on-background': '#17251E',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251E',
+        'surface-container-low': '#EFF1ED',
+        'surface-container': '#E1E3DF',
+        'surface-container-high': '#DDE4DD',
+        'on-surface-variant': '#414943',
+        'outline': '#717973',
+        'outline-variant': '#C1C8C2',
+        'success': '#198754',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '4px',
+        'gutter-xs': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24">
+    <!-- Top Header -->
+    <header class="px-gutter-md pt-gutter-lg pb-gutter-sm flex items-center justify-between">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface text-on-surface border border-outline-variant/70 shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary bg-primary-container px-gutter-sm py-gutter-2xs rounded-full">₹25 / Tree · Demo</span>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface">Grow Your Forest</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-2xs">Sponsor native saplings and track every tree from planting to canopy.</p>
+      </div>
+
+      <!-- Quantity Selector Card -->
+      <section class="rounded-xl bg-surface border border-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Select Tree Quantity</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Any amount</span>
+        </div>
+
+        <!-- Stepper + Custom Input -->
+        <div class="flex items-center justify-between gap-gutter-sm bg-surface-container-low rounded-lg p-gutter-sm">
+          <button id="btn-minus" type="button" aria-label="Decrease tree quantity" class="w-12 h-12 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">remove</span>
+          </button>
+
+          <div class="flex flex-col items-center">
+            <input id="tree-qty-input" type="number" aria-label="Custom tree quantity" min="1" max="10000" value="40" class="w-28 text-center bg-transparent border-0 focus:ring-0 font-display text-display-md-mobile text-primary tabular-nums p-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Trees</span>
+          </div>
+
+          <button id="btn-plus" type="button" aria-label="Increase tree quantity" class="w-12 h-12 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <!-- Preset Pills -->
+        <div class="grid grid-cols-3 gap-gutter-xs" role="group" aria-label="Tree quantity presets">
+          <button type="button" data-preset="1" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">1 Tree</button>
+          <button type="button" data-preset="5" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">5 Trees</button>
+          <button type="button" data-preset="10" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">10 Trees</button>
+          <button type="button" data-preset="20" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">20 Trees</button>
+          <button type="button" data-preset="50" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">50 Trees</button>
+          <button type="button" data-preset="100" class="preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums">100 Trees</button>
+        </div>
+      </section>
+
+      <!-- Fintech Checkout Price Breakdown -->
+      <section class="rounded-xl bg-surface border border-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sponsorship Summary</h2>
+
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant/40 pb-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Calculation</span>
+            <span id="calc-line" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">40 Trees × ₹25</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Estimated maintenance groups</span>
+            <span id="groups-line" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">2 Groups (20 trees/group)</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Est. annual CO₂ absorption</span>
+            <span id="co2-line" data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">~800 kg/yr</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Forest Points earned</span>
+            <span id="points-line" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">+800 pts</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-2xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Amount</span>
+          <span id="total-amount" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">₹1,000</span>
+        </div>
+      </section>
+
+      <!-- Continue Primary CTA -->
+      <div class="flex flex-col gap-gutter-xs">
+        <!-- COMPONENT: button-primary -->
+        <button id="btn-continue" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-primary text-on-primary px-gutter-lg py-gutter-md font-label shadow-md transition-colors duration-state-change hover:bg-secondary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Continue</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">Illustrative demo pricing · Instant digital forest allocation</p>
+      </div>
+    </main>
+
+    <!-- Checkout Confirmation Sheet (hidden by default) -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-surface rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+        <div class="flex items-center justify-between">
+          <div class="inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Ready to Plant</h2>
+          </div>
+          <button id="close-modal" type="button" aria-label="Close summary" class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="modal-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">You are sponsoring 40 trees (₹1,000) across 2 maintenance groups.</p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="../maintenance-plans/MaintenancePlans.html" class="rounded-full bg-primary text-on-primary py-gutter-sm text-center font-label text-label-lg">Set Maintenance</a>
+          <a href="../my-forest/MyForest.html" class="rounded-full bg-surface-container-low text-primary py-gutter-sm text-center font-label text-label-lg">View My Forest</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface border-t border-outline-variant/60 px-gutter-xs py-gutter-xs shadow-lg">
+      <div class="grid grid-cols-5 items-end">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="../my-forest/MyForest.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">park</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Forest</span>
+        </a>
+        <a href="../add-trees/AddTrees.html" aria-current="page" class="flex flex-col items-center gap-gutter-2xs -mt-4">
+          <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md ring-4 ring-surface">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Add Trees</span>
+        </a>
+        <a href="../leaderboard/Leaderboard.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaders</span>
+        </a>
+        <a href="../user-profile/UserProfile.html" class="flex flex-col items-center gap-gutter-2xs py-gutter-2xs text-on-surface-variant hover:text-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const PRICE = 25;
+      const input = document.getElementById('tree-qty-input');
+      const calcLine = document.getElementById('calc-line');
+      const groupsLine = document.getElementById('groups-line');
+      const co2Line = document.getElementById('co2-line');
+      const pointsLine = document.getElementById('points-line');
+      const totalAmount = document.getElementById('total-amount');
+      const modal = document.getElementById('checkout-modal');
+      const modalSummary = document.getElementById('modal-summary');
+
+      function update(qty) {
+        const q = Math.max(1, parseInt(qty || 1, 10));
+        input.value = q;
+        const total = q * PRICE;
+        const groups = Math.ceil(q / 20);
+        const co2 = q * 20;
+        const pts = q * 20;
+        calcLine.textContent = q.toLocaleString('en-IN') + ' Trees × ₹25';
+        groupsLine.textContent = groups + (groups === 1 ? ' Group (20 trees/group)' : ' Groups (20 trees/group)');
+        co2Line.textContent = '~' + co2.toLocaleString('en-IN') + ' kg/yr';
+        pointsLine.textContent = '+' + pts.toLocaleString('en-IN') + ' pts';
+        totalAmount.textContent = '₹' + total.toLocaleString('en-IN');
+        modalSummary.textContent = 'Demo checkout ready for ' + q.toLocaleString('en-IN') + ' trees (₹' + total.toLocaleString('en-IN') + ') across ' + groups + ' maintenance group' + (groups > 1 ? 's' : '') + '.';
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          const val = parseInt(btn.dataset.preset, 10);
+          if (val === q) {
+            btn.className = 'preset-btn rounded-full border border-primary py-gutter-xs font-label text-label-md text-on-primary bg-primary tabular-nums';
+          } else {
+            btn.className = 'preset-btn rounded-full border border-outline-variant py-gutter-xs font-label text-label-md text-on-surface bg-surface hover:border-primary tabular-nums';
+          }
+        });
+      }
+
+      document.getElementById('btn-minus').addEventListener('click', () => update((parseInt(input.value, 10) || 1) - 1));
+      document.getElementById('btn-plus').addEventListener('click', () => update((parseInt(input.value, 10) || 1) + 1));
+      input.addEventListener('input', () => update(input.value));
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => update(btn.dataset.preset));
+      });
+      document.getElementById('btn-continue').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+    })();
+  </script>
+
+
+</body></html>
