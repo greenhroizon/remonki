@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Eco
@@ -216,6 +217,15 @@ fun UserProfileScreen(
                         ThemeAppearanceRow(
                             isDarkTheme = uiState.isDarkTheme,
                             onSelectDarkTheme = onSetDarkTheme,
+                        )
+                        ProfileDivider()
+                        ProfileNavRow(
+                            icon = Icons.Filled.Campaign,
+                            iconTint = impactColors.flameText,
+                            title = "Force Petitions",
+                            trailingText = if (uiState.signedPetitionsCount > 0) "${uiState.signedPetitionsCount} signed" else null,
+                            testTag = "profile_nav_force",
+                            onClick = { onNavigate(ImpactRoutes.FORCE) },
                         )
                         ProfileDivider()
                         ProfileNavRow(

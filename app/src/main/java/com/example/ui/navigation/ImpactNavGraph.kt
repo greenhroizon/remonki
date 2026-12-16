@@ -22,6 +22,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.ui.components.ImpactBottomNavBar
 import com.example.ui.screens.AddTreesScreen
+import com.example.ui.screens.ForceScreen
 import com.example.ui.screens.GreenForestCardScreen
 import com.example.ui.screens.HomeDashboardScreen
 import com.example.ui.screens.LeaderboardScreen
@@ -41,6 +42,7 @@ object ImpactRoutes {
     const val LEADERBOARD = "leaderboard"
     const val REWARDS = "rewards_marketplace"
     const val GREENFOREST_CARD = "greenforest_card"
+    const val FORCE = "force"
     const val PROFILE = "user_profile"
 }
 
@@ -228,6 +230,21 @@ fun ImpactForestApp(
                         },
                         onSelectCardTier = viewModel::selectCardTier,
                         onViewAllRewards = { navigateToDestination(ImpactRoutes.REWARDS) },
+                    )
+                }
+
+                composable(ImpactRoutes.FORCE) {
+                    ForceScreen(
+                        uiState = uiState,
+                        onBack = {
+                            if (!navController.popBackStack()) {
+                                navigateTopLevel(ImpactRoutes.HOME)
+                            }
+                        },
+                        onSelectCategory = viewModel::selectPetitionCategory,
+                        onSignPetition = viewModel::signPetition,
+                        onCreatePetition = viewModel::createCustomPetition,
+                        onDismissMessage = viewModel::clearStatusBanner,
                     )
                 }
 

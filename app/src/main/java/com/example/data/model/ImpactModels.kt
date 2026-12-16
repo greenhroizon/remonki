@@ -185,3 +185,48 @@ data class AchievementItem(
     val progress: Float,
     val iconKey: String,
 )
+
+enum class PetitionCategory(val label: String) {
+    ALL("All"),
+    FORESTS("Forests"),
+    WATER_AIR("Rivers & Air"),
+    WILDLIFE("Wildlife"),
+    PLASTIC("Zero Plastic"),
+}
+
+@Entity(tableName = "signed_petitions")
+data class SignedPetitionEntity(
+    @PrimaryKey val petitionId: String,
+    val comment: String = "",
+    val signedAtMillis: Long = System.currentTimeMillis(),
+)
+
+@Entity(tableName = "custom_petitions")
+data class CustomPetitionEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val targetDecisionMaker: String,
+    val summary: String,
+    val categoryName: String,
+    val goalCount: Int,
+    val location: String,
+    val createdBy: String = "Vasu Dev",
+)
+
+data class ForcePetition(
+    val id: String,
+    val title: String,
+    val targetDecisionMaker: String,
+    val organizer: String,
+    val location: String,
+    val summary: String,
+    val impactNote: String,
+    val category: PetitionCategory,
+    val signatureCount: Int,
+    val goalCount: Int,
+    val rewardPoints: Int = 50,
+    val highlightTag: String? = null,
+    val isSigned: Boolean = false,
+    val userComment: String = "",
+    val isUserCreated: Boolean = false,
+)

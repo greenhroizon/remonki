@@ -7,12 +7,14 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.local.ImpactForestDatabase
 import com.example.data.model.AchievementItem
 import com.example.data.model.DailyQuest
+import com.example.data.model.ForcePetition
 import com.example.data.model.ForestProfileEntity
 import com.example.data.model.LeaderboardEntry
 import com.example.data.model.LeaderboardScope
 import com.example.data.model.MaintenanceHistoryLog
 import com.example.data.model.MaintenanceZoneProgress
 import com.example.data.model.MonthlyChartPoint
+import com.example.data.model.PetitionCategory
 import com.example.data.model.RewardCategory
 import com.example.data.model.RewardOffer
 import com.example.data.model.SponsorshipEventEntity
@@ -46,6 +48,10 @@ data class ImpactForestUiState(
     val selectedRewardCategory: RewardCategory = RewardCategory.ALL,
     val rewardOffers: List<RewardOffer> = emptyList(),
     val redeemedOfferIds: Set<String> = emptySet(),
+    val selectedPetitionCategory: PetitionCategory = PetitionCategory.ALL,
+    val forcePetitions: List<ForcePetition> = emptyList(),
+    val signedPetitionsCount: Int = 0,
+    val totalForceSignatures: Int = 175205,
     val statusBannerMessage: String? = null,
     val isDarkTheme: Boolean = false,
 ) {
@@ -81,6 +87,7 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
     private val selectedTreeFilter = MutableStateFlow(TreeFilter.ALL)
     private val leaderboardScope = MutableStateFlow(LeaderboardScope.GLOBAL)
     private val selectedRewardCategory = MutableStateFlow(RewardCategory.ALL)
+    private val selectedPetitionCategory = MutableStateFlow(PetitionCategory.ALL)
     private val statusBanner = MutableStateFlow<String?>(null)
 
     init {
@@ -89,11 +96,21 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
         }
     }
 
+    private val forceFlow = combine(
+        repository.signedPetitions,
+        repository.customPetitions,
+        selectedPetitionCategory,
+    ) { signedMap, customList, petitionCategory ->
+        Triple(signedMap, customList, petitionCategory)
+    }
+
     val uiState: StateFlow<ImpactForestUiState> = combine(
         repository.profile,
         repository.trees,
         repository.events,
-        repository.redeemedOfferIds,
+        combine(repository.redeemedOfferIds, forceFlow) { redeemedIds, force ->
+            redeemedIds to force
+        },
         combine(
             combine(
                 selectedTree,
@@ -108,7 +125,8 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
         ) { filters, dark ->
             filters to dark
         },
-    ) { profile, trees, events, redeemedIds, (filters, dark) ->
+    ) { profile, trees, events, (redeemedIds, forceTriple), (filters, dark) ->
+        val (signedMap, customList, petitionCategory) = forceTriple
         val filteredTrees = when (filters.treeFilter) {
             TreeFilter.ALL -> trees
             TreeFilter.THRIVING -> trees.filter { it.statusBadge.equals("Thriving", ignoreCase = true) }
@@ -120,6 +138,12 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
             allOffers
         } else {
             allOffers.filter { it.category == filters.category }
+        }
+        val allPetitions = repository.getForcePetitions(signedMap, customList)
+        val filteredPetitions = if (petitionCategory == PetitionCategory.ALL) {
+            allPetitions
+        } else {
+            allPetitions.filter { it.category == petitionCategory }
         }
         val groupsCount = ((profile.totalTrees + 19) / 20).coerceAtLeast(1)
 
@@ -141,6 +165,10 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
             selectedRewardCategory = filters.category,
             rewardOffers = filteredOffers,
             redeemedOfferIds = redeemedIds,
+            selectedPetitionCategory = petitionCategory,
+            forcePetitions = filteredPetitions,
+            signedPetitionsCount = allPetitions.count { it.isSigned },
+            totalForceSignatures = allPetitions.sumOf { it.signatureCount },
             statusBannerMessage = filters.message,
             isDarkTheme = dark,
         )
@@ -156,6 +184,7 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
             podium = repository.getLeaderboardPodium(LeaderboardScope.GLOBAL),
             rankedList = repository.getLeaderboardList(LeaderboardScope.GLOBAL, ForestProfileEntity()),
             rewardOffers = repository.getRewardOffers(),
+            forcePetitions = repository.getForcePetitions(emptyMap(), emptyList()),
             isDarkTheme = _isDarkTheme.value,
         ),
     )
@@ -168,6 +197,42 @@ class ImpactForestViewModel(application: Application) : AndroidViewModel(applica
         if (_isDarkTheme.value == enabled) return
         _isDarkTheme.value = enabled
         prefs.edit().putBoolean(KEY_DARK_THEME, enabled).apply()
+    }
+
+    fun selectPetitionCategory(category: PetitionCategory) {
+        selectedPetitionCategory.value = category
+    }
+
+    fun signPetition(petition: ForcePetition, comment: String = "") {
+        viewModelScope.launch {
+            val signed = repository.signPetition(petition, comment)
+            if (signed) {
+                statusBanner.value = "Voice added to \"${petition.title.take(30)}\"! +${petition.rewardPoints} Forest Points earned."
+            }
+        }
+    }
+
+    fun createCustomPetition(
+        title: String,
+        targetDecisionMaker: String,
+        summary: String,
+        category: PetitionCategory,
+        goalCount: Int,
+        location: String,
+    ) {
+        if (title.isBlank() || summary.isBlank()) return
+        viewModelScope.launch {
+            repository.createCustomPetition(
+                title = title,
+                targetDecisionMaker = targetDecisionMaker,
+                summary = summary,
+                category = category,
+                goalCount = goalCount,
+                location = location,
+            )
+            selectedPetitionCategory.value = PetitionCategory.ALL
+            statusBanner.value = "Campaign launched on Force! +100 Forest Points earned."
+        }
     }
 
     fun sponsorTrees(quantity: Int, species: TreeSpeciesChoice = TreeSpeciesChoice.NEEM) {

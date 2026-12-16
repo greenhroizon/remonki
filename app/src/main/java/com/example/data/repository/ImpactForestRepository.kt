@@ -2,16 +2,20 @@ package com.example.data.repository
 
 import com.example.data.local.ImpactForestDao
 import com.example.data.model.AchievementItem
+import com.example.data.model.CustomPetitionEntity
 import com.example.data.model.DailyQuest
+import com.example.data.model.ForcePetition
 import com.example.data.model.ForestProfileEntity
 import com.example.data.model.LeaderboardEntry
 import com.example.data.model.LeaderboardScope
 import com.example.data.model.MaintenanceHistoryLog
 import com.example.data.model.MaintenanceZoneProgress
 import com.example.data.model.MonthlyChartPoint
+import com.example.data.model.PetitionCategory
 import com.example.data.model.RedeemedOfferEntity
 import com.example.data.model.RewardCategory
 import com.example.data.model.RewardOffer
+import com.example.data.model.SignedPetitionEntity
 import com.example.data.model.SponsorshipEventEntity
 import com.example.data.model.StitchImages
 import com.example.data.model.TreeRecordEntity
@@ -28,6 +32,10 @@ class ImpactForestRepository(
     val redeemedOfferIds: Flow<Set<String>> = dao.observeRedeemedOffers().map { list ->
         list.map { it.offerId }.toSet()
     }
+    val signedPetitions: Flow<Map<String, SignedPetitionEntity>> = dao.observeSignedPetitions().map { list ->
+        list.associateBy { it.petitionId }
+    }
+    val customPetitions: Flow<List<CustomPetitionEntity>> = dao.observeCustomPetitions()
 
     suspend fun ensureSeeded() {
         val existingProfile = dao.getProfileOnce()
@@ -317,6 +325,216 @@ class ImpactForestRepository(
             )
         }
         return true
+    }
+
+    suspend fun signPetition(petition: ForcePetition, comment: String = ""): Boolean {
+        if (dao.getSignedPetition(petition.id) != null) return false
+        dao.insertSignedPetition(
+            SignedPetitionEntity(
+                petitionId = petition.id,
+                comment = comment.trim(),
+            ),
+        )
+        val current = dao.getProfileOnce() ?: ForestProfileEntity()
+        dao.upsertProfile(
+            current.copy(
+                forestPoints = current.forestPoints + petition.rewardPoints,
+            ),
+        )
+        dao.insertEvent(
+            SponsorshipEventEntity(
+                title = "Signed: ${petition.title.take(28)}",
+                subtitle = "15 Dec 2026 · Force Petition (+${petition.rewardPoints} pts)",
+                amountRupees = 0,
+                isTreePlanting = false,
+            ),
+        )
+        return true
+    }
+
+    suspend fun createCustomPetition(
+        title: String,
+        targetDecisionMaker: String,
+        summary: String,
+        category: PetitionCategory,
+        goalCount: Int,
+        location: String,
+    ): ForcePetition {
+        val current = dao.getProfileOnce() ?: ForestProfileEntity()
+        val id = "custom_${System.currentTimeMillis()}"
+        val entity = CustomPetitionEntity(
+            id = id,
+            title = title.trim(),
+            targetDecisionMaker = targetDecisionMaker.trim().ifBlank { "Local Municipal & Forest Authority" },
+            summary = summary.trim(),
+            categoryName = category.name,
+            goalCount = goalCount.coerceIn(100, 100000),
+            location = location.trim().ifBlank { "India" },
+            createdBy = current.userName,
+        )
+        dao.insertCustomPetition(entity)
+        dao.insertSignedPetition(
+            SignedPetitionEntity(
+                petitionId = id,
+                comment = "Started this environmental campaign on Force!",
+            ),
+        )
+        dao.upsertProfile(
+            current.copy(
+                forestPoints = current.forestPoints + 100,
+            ),
+        )
+        dao.insertEvent(
+            SponsorshipEventEntity(
+                title = "Launched: ${entity.title.take(26)}",
+                subtitle = "15 Dec 2026 · Force Campaign (+100 pts)",
+                amountRupees = 0,
+                isTreePlanting = false,
+            ),
+        )
+        return ForcePetition(
+            id = entity.id,
+            title = entity.title,
+            targetDecisionMaker = entity.targetDecisionMaker,
+            organizer = entity.createdBy,
+            location = entity.location,
+            summary = entity.summary,
+            impactNote = "Community-led environmental petition started on Force.",
+            category = category,
+            signatureCount = 1,
+            goalCount = entity.goalCount,
+            rewardPoints = 50,
+            highlightTag = "Your Campaign",
+            isSigned = true,
+            userComment = "Started this environmental campaign on Force!",
+            isUserCreated = true,
+        )
+    }
+
+    fun getForcePetitions(
+        signedMap: Map<String, SignedPetitionEntity>,
+        customList: List<CustomPetitionEntity>,
+    ): List<ForcePetition> {
+        val userCreated = customList.reversed().map { entity ->
+            val cat = runCatching { PetitionCategory.valueOf(entity.categoryName) }
+                .getOrDefault(PetitionCategory.FORESTS)
+            val signed = signedMap[entity.id]
+            ForcePetition(
+                id = entity.id,
+                title = entity.title,
+                targetDecisionMaker = entity.targetDecisionMaker,
+                organizer = entity.createdBy,
+                location = entity.location,
+                summary = entity.summary,
+                impactNote = "Started by ${entity.createdBy} on ImpactForest Force.",
+                category = cat,
+                signatureCount = if (signed != null) 1 else 0,
+                goalCount = entity.goalCount,
+                rewardPoints = 50,
+                highlightTag = "Your Campaign",
+                isSigned = signed != null,
+                userComment = signed?.comment.orEmpty(),
+                isUserCreated = true,
+            )
+        }
+
+        val featured = listOf(
+            ForcePetition(
+                id = "save_hasdeo_forest",
+                title = "Protect Hasdeo Arand Ancient Forest Canopy",
+                targetDecisionMaker = "Ministry of Environment & Forests",
+                organizer = "Central India Forest Alliance",
+                location = "Chhattisgarh, IN",
+                summary = "Hasdeo Arand is one of Central India's largest intact forest corridors, home to ancient sal trees, elephants, and vital river watersheds. Sign to demand permanent protected reserve status and halt further deforestation.",
+                impactNote = "Protects 1,70,000 hectares of biodiversity-rich forest and critical wildlife corridors.",
+                category = PetitionCategory.FORESTS,
+                signatureCount = 48920,
+                goalCount = 50000,
+                rewardPoints = 50,
+                highlightTag = "Victory Close",
+            ),
+            ForcePetition(
+                id = "clean_yamuna_floodplain",
+                title = "Restore Yamuna Floodplain Wetlands & Native Trees",
+                targetDecisionMaker = "Delhi Jal Board & National Green Tribunal",
+                organizer = "Citizens for Living Rivers",
+                location = "Delhi NCR, IN",
+                summary = "Natural wetlands and riverside bamboo-arjun groves act as living water filters and recharge groundwater. Urge authorities to enforce zero untreated sewage discharge and restore a 50km native green buffer along the river.",
+                impactNote = "Restores river biodiversity, cuts monsoon flooding, and improves clean water access for millions.",
+                category = PetitionCategory.WATER_AIR,
+                signatureCount = 36410,
+                goalCount = 50000,
+                rewardPoints = 50,
+                highlightTag = "Trending",
+            ),
+            ForcePetition(
+                id = "ban_park_plastic",
+                title = "Ban Single-Use Plastic Inside All National Parks",
+                targetDecisionMaker = "National Tiger Conservation Authority",
+                organizer = "Zero Waste Trails India",
+                location = "Pan-India Reserves",
+                summary = "Plastic bottles and wrappers discarded along forest tourism routes choke streams and harm deer, birds, and wild elephants. Call for mandatory reusable steel bottle check-ins and refill stations at every wildlife sanctuary gate.",
+                impactNote = "Eliminates an estimated 140 tonnes of plastic waste from India's protected forests each year.",
+                category = PetitionCategory.PLASTIC,
+                signatureCount = 24185,
+                goalCount = 30000,
+                rewardPoints = 50,
+                highlightTag = "High Impact",
+            ),
+            ForcePetition(
+                id = "western_ghats_elephants",
+                title = "Secure Safe Elephant Corridors in the Western Ghats",
+                targetDecisionMaker = "Karnataka & Kerala Forest Departments",
+                organizer = "Nilgiri Wildlife Coalition",
+                location = "Western Ghats, KA & KL",
+                summary = "Unplanned fencing and fast highway expansion fragment ancient elephant migration paths. Demand vegetated wildlife overpasses, solar warning lights, and legal corridor protection across the Nilgiri biosphere.",
+                impactNote = "Safeguards 12 critical migration routes and protects both wild elephants and farming villages.",
+                category = PetitionCategory.WILDLIFE,
+                signatureCount = 19840,
+                goalCount = 25000,
+                rewardPoints = 50,
+                highlightTag = "Urgent",
+            ),
+            ForcePetition(
+                id = "green_highways_native",
+                title = "Plant Native Shade Trees Along Every New Highway",
+                targetDecisionMaker = "National Highways Authority of India",
+                organizer = "Green Roads Collective",
+                location = "National Highways, IN",
+                summary = "Replace ornamental shrubs with native Neem, Banyan, Peepal, and Arjun trees along expressways and urban ring roads, complete with 3-year survival audits and public GPS tree maps.",
+                impactNote = "Cools road microclimates by up to 4°C and captures thousands of tonnes of vehicle emissions.",
+                category = PetitionCategory.FORESTS,
+                signatureCount = 31200,
+                goalCount = 40000,
+                rewardPoints = 50,
+            ),
+            ForcePetition(
+                id = "clean_air_school_zones",
+                title = "Create Green Low-Emission Clean Air Zones Around Schools",
+                targetDecisionMaker = "State Pollution Control Boards",
+                organizer = "Breathe Easy Students Network",
+                location = "Metro Cities, IN",
+                summary = "Children breathe faster and are most vulnerable to urban smog. Sign to mandate dense native tree barriers, anti-idling rules, and electric school transport within 500 meters of every urban school.",
+                impactNote = "Directly reduces particulate dust exposure for students and builds cooler neighborhood campuses.",
+                category = PetitionCategory.WATER_AIR,
+                signatureCount = 14650,
+                goalCount = 20000,
+                rewardPoints = 50,
+            ),
+        ).map { petition ->
+            val signed = signedMap[petition.id]
+            if (signed != null) {
+                petition.copy(
+                    signatureCount = petition.signatureCount + 1,
+                    isSigned = true,
+                    userComment = signed.comment,
+                )
+            } else {
+                petition
+            }
+        }
+
+        return userCreated + featured
     }
 
     fun getDailyQuests(profile: ForestProfileEntity): List<DailyQuest> {

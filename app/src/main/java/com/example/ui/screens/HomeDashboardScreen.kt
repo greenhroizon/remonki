@@ -23,7 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Campaign
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -426,13 +426,44 @@ fun HomeDashboardScreen(
                 }
             }
 
-            // 6. Clean Shortcut Tiles (Green Card · Shop · Care)
+            // 6. Clean 2x2 Shortcut Tiles (Force · Green Card · Forest Shop · Care Plans)
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        DuoCard(
+                            onClick = { onNavigate(ImpactRoutes.FORCE) },
+                            lipHeight = 3.dp,
+                            contentPadding = PaddingValues(14.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("quick_card_force"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Campaign,
+                                contentDescription = null,
+                                tint = impactColors.flameText,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = "Force",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = if (uiState.signedPetitionsCount > 0) {
+                                    "${uiState.signedPetitionsCount} signed · Petitions"
+                                } else {
+                                    "Eco petitions · +50 pts"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+
                         DuoCard(
                             onClick = { onNavigate(ImpactRoutes.GREENFOREST_CARD) },
                             lipHeight = 3.dp,
@@ -459,7 +490,12 @@ fun HomeDashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+                    }
 
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
                         DuoCard(
                             onClick = { onNavigate(ImpactRoutes.REWARDS) },
                             lipHeight = 3.dp,
@@ -486,48 +522,31 @@ fun HomeDashboardScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                    }
 
-                    DuoCard(
-                        onClick = { onNavigate(ImpactRoutes.MAINTENANCE_PLANS) },
-                        lipHeight = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("stat_maintenance_groups"),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                        DuoCard(
+                            onClick = { onNavigate(ImpactRoutes.MAINTENANCE_PLANS) },
+                            lipHeight = 3.dp,
+                            contentPadding = PaddingValues(14.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("stat_maintenance_groups"),
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Spa,
-                                    contentDescription = null,
-                                    tint = impactColors.skyBlueText,
-                                    modifier = Modifier.size(22.dp),
-                                )
-                                Column {
-                                    Text(
-                                        text = "Care Plans · ${uiState.maintenanceGroups} Groups",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                    Text(
-                                        text = "All saplings watered · 98.6% survival",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
                             Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                imageVector = Icons.Filled.Spa,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                tint = impactColors.skyBlueText,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Text(
+                                text = "Care Plans",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Text(
+                                text = "${uiState.maintenanceGroups} groups · 98.6%",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }

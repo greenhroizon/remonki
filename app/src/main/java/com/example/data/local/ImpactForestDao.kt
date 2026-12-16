@@ -4,8 +4,10 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import com.example.data.model.CustomPetitionEntity
 import com.example.data.model.ForestProfileEntity
 import com.example.data.model.RedeemedOfferEntity
+import com.example.data.model.SignedPetitionEntity
 import com.example.data.model.SponsorshipEventEntity
 import com.example.data.model.TreeRecordEntity
 import kotlinx.coroutines.flow.Flow
@@ -47,4 +49,19 @@ interface ImpactForestDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRedeemedOffer(offer: RedeemedOfferEntity)
+
+    @Query("SELECT * FROM signed_petitions")
+    fun observeSignedPetitions(): Flow<List<SignedPetitionEntity>>
+
+    @Query("SELECT * FROM signed_petitions WHERE petitionId = :petitionId LIMIT 1")
+    suspend fun getSignedPetition(petitionId: String): SignedPetitionEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSignedPetition(entry: SignedPetitionEntity)
+
+    @Query("SELECT * FROM custom_petitions")
+    fun observeCustomPetitions(): Flow<List<CustomPetitionEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCustomPetition(petition: CustomPetitionEntity)
 }

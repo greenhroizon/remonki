@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.data.model.CustomPetitionEntity
 import com.example.data.model.ForestProfileEntity
 import com.example.data.model.RedeemedOfferEntity
+import com.example.data.model.SignedPetitionEntity
 import com.example.data.model.SponsorshipEventEntity
 import com.example.data.model.TreeRecordEntity
 
@@ -15,8 +17,10 @@ import com.example.data.model.TreeRecordEntity
         TreeRecordEntity::class,
         SponsorshipEventEntity::class,
         RedeemedOfferEntity::class,
+        SignedPetitionEntity::class,
+        CustomPetitionEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class ImpactForestDatabase : RoomDatabase() {
